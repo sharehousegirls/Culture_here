@@ -16,6 +16,7 @@
 | national-museum-events | 국립중앙박물관 외_국립지방박물관 문화행사 통합정보 | 실 검증·통합·배포 완료 | unknown | NATIONAL_MUSEUM_API_KEY |
 | national-library-recruitment | 국립어린이청소년도서관 공개모집 API | 키 발급 기록, 검증 필요 | unknown | NATIONAL_LIBRARY_RECRUITMENT_API_KEY |
 | performance-info-integrated | 한국문화정보원 외_공연정보(통합) | 문서 검토 후보; 호출/활성화 금지 | unknown | 미발급/미확인 |
+| national-cultural-festival-standard | 전국문화축제표준데이터 | 문서 검토 후보; 호출/활성화 금지 | nationwide | NATIONAL_CULTURAL_FESTIVAL_API_KEY |
 
 ## 국립지방박물관 문화행사 API 검증 기록
 
@@ -61,6 +62,26 @@
 - 지역은 행사장/기관명 기반 정규화 결과다. 기관 지역을 행사 장소 지역으로 대체한 경우 그 근거를 확인할 수 있어야 한다.
 
 ## 다음 후보 — 문서 조사만
+### 전국문화축제표준데이터 (신규 후보, P2)
+- 공공데이터포털 ID: 15013104
+- 공식 출처: https://www.data.go.kr/data/15013104/standard.do
+- 제공기관: 한국관광공사 및 지방자치단체; 전국 단위 표준 축제 데이터
+- 범위: 전국 축제; 제공 목록에는 지역별 데이터 파일들이 합쳐져 있음. 포털 목록은 229개 파일 항목으로 표시되며, 이를 229개 제공기관으로 해석하지 않는다.
+- 주요 필드: 축제명, 개최 장소, 시작/종료일, 설명, 주관/주최/후원, 전화, 홈페이지, 관련정보, 도로명/지번주소, 위도/경도, 기준일, 제공기관 코드/명
+- 형식: XLS/XML/JSON/RDF/CSV; OpenAPI
+- 공식 요청주소: https://api.data.go.kr/openapi/tn_pubr_public_cltur_fstvl_api
+- 요청 조건: serviceKey, pageNo, numOfRows (최대 1,000), type (XML/JSON); 축제명·장소·기간·기관 등 필드별 선택 검색 가능
+- 인증: 공공데이터포털 API 키 필요; 키 발급/신청은 하지 않음
+- 비용/쿼터: 무료; 개발계정 10,000회, 운영 트래픽은 활용사례 등록 후 증량 신청 가능
+- 갱신: 공식 metadata는 분기; 개별 제공기관 데이터는 매월 초 전국 단위 병합, 시차 발생 가능
+- 라이선스: 상세 페이지는 일반 이용허락 안내를 링크하며, 적용되는 구체 이용조건은 추가 확인 필요
+- 품질 예상: 주소/좌표/일정 등 지도 기반 정보에 유용하나, 제공기관별 누락·오래된 일정·월별 병합 시차 가능
+- Culture Here 활용: 전국 축제 검색/지도/기간 필터에 적합; 기존 national-performance-events와 행사 레코드 일부 중복 가능. 통합 시 제목+기간+장소로 중복 확인 필요
+- 중복: API 목록에 신규; 데이터 영역은 기존 공연·행사 표준데이터와 일부 겹칠 수 있음
+- 우선순위: P2 (전국 범위와 좌표 장점, 갱신 시차/실 데이터 품질 확인 전)
+- 미확인: 실 응답 구조/총건수/최신성/지역 분포/누락률/실제 요청 제한/라이선스 세부사항
+- 상태: 문서 조사만; 호출, 키 발급, 등록 활성화, 통합 모두 미실시.
+
 ### 한국문화정보원 외_공연정보(통합)
 - 문화포털 API ID: 597
 - 공공데이터 연계자료 ID: 1437
@@ -204,3 +225,11 @@ API metadata는 `config/apis.json`에서 관리한다. 보류 API는 `enabled: f
 
 - 2026-11-30 후보 조사 기록 commit `94df59303c8ebeb282ed2512ca940d1fba6e2014` 기준 CI #75 (https://github.com/sharehousegirls/Culture_here/actions/runs/46378474831) 성공, Pages #79 (https://github.com/sharehousegirls/Culture_here/actions/runs/46378474993) 성공. docs/API_REGISTRY 조사 기록이 저장소에 반영되고 웹사이트 배포까지 완료.
 - Museum Probe #6 attempt 2 완료/성공: HTTP 200, resultCode=0000, totalCount=294,505, itemCount=1, quota 차단 미관찰. full collector/data refresh는 실행하지 않음.
+
+
+## 운영 감사 — 2026-11-30 20:56 KST
+
+- Repository latest main before this audit: `ccccac9c548dc38847f6c0dc6f6cec938140c935`. Checked repository metadata, README, API registry/config, data snapshot, probe/collector workflows and latest workflow records. CI #76 and Pages #80 on that commit both succeeded. No full data collector run or dataset replacement performed.
+- National Museum limited probe run #6 attempt 3 was triggered by rerunning the probe job; verified job completion and successful log: one request (`pageNo=1,numOfRows=1`), HTTP 200, JSON, `resultCode=0000/OK`, 1 item, `totalCount=294505`, response 1,860 bytes, elapsed 6,910 ms. Sample was `조이 오브 스트링스`, period 2017-06-17, eventSite empty; this verifies API reachability/response only, not freshness or venue. Quota blocking was not observed; remaining quota count unknown. HTTP 500 `From data is null at Assign!` not reproduced. No full collector/data refresh and no other API calls.
+- Monday Module B official-source research: previously documented candidates remain unchanged. Newly identified candidate `전국문화축제표준데이터` (data.go ID 15013104, https://www.data.go.kr/data/15013104/standard.do). Nationwide standard festival data from Korea Tourism Organization/local governments; fields include festival title, venue, dates, description, organizer, address, latitude/longitude and source metadata. Official OpenAPI endpoint https://api.data.go.kr/openapi/tn_pubr_public_cltur_fstvl_api; pageNo/numOfRows (max 1,000), type XML/JSON and field filters; serviceKey required. Dev traffic 10,000; operation increase requestable after use-case registration. Metadata says quarterly update; local source files are merged nationally monthly with possible lag. License details require verification. New API candidate but some record overlap with existing national performance/event dataset is possible; dedupe by title/date/venue. Priority P2; no API call, key request, activation, or integration.
+- This audit updates registry/config only. Existing API state remains: only National Museum API enabled. No user approval needed now. Next run: one limited Museum probe; stop further requests if quota/error indicates blocking; keep other APIs disabled.
