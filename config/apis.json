@@ -76,6 +76,17 @@
       "secretName": "NATIONAL_PERFORMANCE_API_KEY",
       "enabled": false,
       "notes": "2026-11-24 test workflow verified HTTP 200, resultCode 00, NORMAL SERVICE, totalCount 10562, one sample record returned. Full pagination and field normalization not yet verified; keep disabled until collector validation."
+    },
+    {
+      "id": "national-cultural-festival-standard",
+      "name": "전국문화축제표준데이터",
+      "provider": "한국관광공사 / 지방자치단체",
+      "status": "document-review-candidate",
+      "scope": "nationwide",
+      "auth": "api-key",
+      "secretName": "NATIONAL_CULTURAL_FESTIVAL_API_KEY",
+      "enabled": false,
+      "notes": "Official data.go.kr ID 15013104. Standard festival records include name, venue, dates, description, organizers, contact, homepage, street/lot addresses and coordinates. OpenAPI documented at https://api.data.go.kr/openapi/tn_pubr_public_cltur_fstvl_api. Quarterly update metadata; source files are merged nationally monthly with possible lag. Dev traffic 10,000; operational increase may be requested with use-case registration. License details not explicit on page; verify before integration. New source, but partial record overlap with national-performance-events is possible; dedupe by title/date/venue and keep disabled until live response validation."
     }
   ]
 }
