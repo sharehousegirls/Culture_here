@@ -198,3 +198,9 @@ API metadata는 `config/apis.json`에서 관리한다. 보류 API는 `enabled: f
 - 이번 실행은 API probe 외 코드/설정/데이터 변경 없음. 이번 기록을 registry에 추가한 docs-only commit이 CI/Pages를 실행할 수 있으므로, commit 후 해당 결과를 별도로 확인한다.
 - 사용자 조치: 현재 없음. 후보는 조사/비교만; 키 신청, 승인, 호출, 등록 및 통합은 사용자의 별도 결정 전 보류.
 - 다음 실행: 국립지방박물관 API 단일 제한 probe만 유지, quota 오류 시 즉시 중단; 후보 중 P1 청소년 프로그램 API를 우선 문서 검토 대상으로 제안하되 사용자 결정 전 신청/연결하지 않음.
+
+
+## 운영 감사 후속 확인 — 2026-11-30 17:04 KST
+
+- 2026-11-30 후보 조사 기록 commit `94df59303c8ebeb282ed2512ca940d1fba6e2014` 기준 CI #75 (https://github.com/sharehousegirls/Culture_here/actions/runs/46378474831) 성공, Pages #79 (https://github.com/sharehousegirls/Culture_here/actions/runs/46378474993) 성공. docs/API_REGISTRY 조사 기록이 저장소에 반영되고 웹사이트 배포까지 완료.
+- Museum Probe #6 attempt 2 완료/성공: HTTP 200, resultCode=0000, totalCount=294,505, itemCount=1, quota 차단 미관찰. full collector/data refresh는 실행하지 않음.
